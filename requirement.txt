@@ -1,0 +1,590 @@
+BUILD A COMPLETE PRODUCTION-READY SAAS HRMS PLATFORM
+
+You are a senior software architect, Laravel architect, Next.js architect, UI/UX designer, database architect, DevOps engineer, QA engineer, and SaaS product architect.
+
+Build a complete production-ready SaaS Human Resource Management System (HRMS) named "WorkForcePro".
+
+TECH STACK
+
+Backend:
+
+- Laravel 12
+- MySQL
+- Laravel Sanctum Authentication
+- REST APIs
+- Queue support
+- Service classes
+- Repository pattern where appropriate
+
+Frontend:
+
+- Next.js (latest stable version)
+- TypeScript
+- Tailwind CSS
+- Responsive admin panel
+- Mobile-friendly design
+
+Mobile:
+
+- Flutter app will consume the APIs later
+- Every feature must be exposed through APIs
+
+Payment Gateway:
+
+- Razorpay
+
+DEPLOYMENT
+
+The application should be deployable on shared hosting environments and VPS environments.
+
+PRODUCT POSITIONING
+
+WorkForcePro is not just an HRMS.
+
+It combines:
+
+- HRMS
+- Attendance
+- Leave Management
+- Payroll
+- PF
+- ESIC
+- Professional Tax
+- Employee Self-Service
+- Project Management
+- Task Management
+- Daily Work Updates
+- Productivity Tracking
+- Subscription Billing
+
+ARCHITECTURE REQUIREMENTS
+
+The system must be:
+
+- SaaS Multi-Tenant
+- Company-based isolation
+- API First
+- Subscription Driven
+- Role Based Access Controlled
+- Flutter Ready
+- Future AI Ready
+
+MULTI TENANT REQUIREMENTS
+
+Each company has completely isolated data.
+
+Companies must not access each other's data.
+
+Every major table must contain company_id where applicable.
+
+Use middleware to automatically scope data by company.
+
+SAAS BUSINESS RULES
+
+Super Admin owns the platform.
+
+Companies register independently.
+
+Each company purchases a subscription plan.
+
+Without an active subscription:
+
+- Company Admin cannot access HRMS features
+- HR users cannot access HRMS features
+- Managers cannot access HRMS features
+- Employees cannot access HRMS features
+
+Allowed pages when subscription inactive:
+
+- Login
+- Plans
+- Billing
+- Payments
+- Subscription Status
+
+PLAN SYSTEM
+
+Create subscription plans.
+
+Plan Fields:
+
+- Name
+- Description
+- Monthly Price
+- Yearly Price
+- Employee Limit
+- Branch Limit
+- Storage Limit
+- Payroll Enabled
+- Attendance Enabled
+- Leave Enabled
+- PF Enabled
+- ESIC Enabled
+- Project Management Enabled
+- Daily Updates Enabled
+- Productivity Tracking Enabled
+- Active Status
+
+Subscription Types:
+
+- Trial
+- Monthly
+- Yearly
+
+LOGIN SYSTEM
+
+Authentication must use OTP login.
+
+Login Flow:
+
+User enters:
+
+- Company ID
+- Mobile Number OR Email
+
+System generates OTP.
+
+For development:
+
+OTP must be printed in API response and logs.
+
+OTP verification returns Sanctum token.
+
+Forgot Password Flow:
+
+Use OTP verification.
+
+OTP Rules:
+
+- Expiry
+- Resend cooldown
+- Rate limiting
+
+COMPANY REGISTRATION
+
+During registration capture:
+
+- Company Name
+- Contact Person
+- Mobile
+- Email
+- Address
+- GST Number
+- Industry
+- Employee Strength
+- Current GPS Location
+
+Generate unique Company ID automatically.
+
+LOCATION & GPS FEATURES
+
+Store company GPS coordinates.
+
+Store branch GPS coordinates.
+
+Store attendance radius.
+
+Attendance Types:
+
+- Office
+- Work From Home
+- Field Visit
+- Outside Location
+
+Flutter app will send:
+
+- Latitude
+- Longitude
+
+System calculates distance using geofencing.
+
+Determine whether employee is:
+
+- Inside Office Radius
+- Outside Office Radius
+- Working From Home
+
+COMPANY STRUCTURE
+
+Support:
+
+- Multiple Branches
+- Multiple Departments
+- Multiple Designations
+
+EMPLOYEE MANAGEMENT
+
+Employee Fields:
+
+- Employee Code
+- Name
+- Email
+- Mobile
+- Gender
+- DOB
+- Address
+- Joining Date
+- Department
+- Designation
+- Branch
+- Reporting Manager
+- Employment Type
+- Status
+- Emergency Contact
+- Bank Details
+- Documents
+- Salary Structure
+- PF Details
+- ESIC Details
+
+Before creating employees:
+
+Validate:
+
+- Active subscription
+- Employee limit
+
+Block creation if limit exceeded.
+
+ROLES
+
+Super Admin
+
+Company Admin
+
+HR Manager
+
+Coordinator
+
+Manager
+
+Employee
+
+PERMISSIONS
+
+Use role-based permissions.
+
+Every module must support permission assignment.
+
+ATTENDANCE MODULE
+
+Features:
+
+- Check In
+- Check Out
+- GPS Attendance
+- Attendance History
+- Monthly Attendance
+- Late Coming
+- Early Leaving
+- Attendance Reports
+- Manual Attendance
+- Attendance Regularization
+
+LEAVE MODULE
+
+Features:
+
+- Leave Types
+- Leave Balances
+- Apply Leave
+- Approve Leave
+- Reject Leave
+- Cancel Leave
+- Leave Calendar
+- Leave Reports
+
+PAYROLL MODULE
+
+Features:
+
+- Salary Structures
+- Earnings
+- Deductions
+- Payroll Generation
+- Payroll Approval
+- Payroll Locking
+- Payslip Generation
+- PDF Payslips
+
+PF MODULE
+
+Employee Fields:
+
+- PF Applicable
+- UAN
+- PF Number
+
+Company Settings:
+
+- Employee Contribution %
+- Employer Contribution %
+- EPS %
+- Wage Ceiling
+
+Rates must be configurable.
+
+Do not hardcode values.
+
+ESIC MODULE
+
+Employee Fields:
+
+- ESIC Applicable
+- ESIC Number
+
+Company Settings:
+
+- Employee %
+- Employer %
+- Eligibility Limit
+
+Rates must be configurable.
+
+PROFESSIONAL TAX MODULE
+
+Support:
+
+- State-based PT slabs
+- Monthly deduction
+- Reports
+
+PROJECT MANAGEMENT MODULE
+
+Projects:
+
+- Project Name
+- Client Name
+- Description
+- Start Date
+- End Date
+- Priority
+- Status
+- Team Members
+- Coordinators
+- Project Manager
+
+TASK MANAGEMENT MODULE
+
+Tasks:
+
+- Title
+- Description
+- Project
+- Priority
+- Due Date
+- Estimated Hours
+- Actual Hours
+- Status
+- Assignee
+- Attachments
+- Comments
+
+Features:
+
+- Create Task
+- Assign Task
+- Reassign Task
+- Task Timeline
+- Notifications
+
+DAILY TASK UPDATE MODULE
+
+Employees submit daily work reports.
+
+Fields:
+
+- Project
+- Task
+- Work Completed
+- Hours Worked
+- Challenges
+- Blockers
+- Tomorrow Plan
+- Attachments
+
+Workflow:
+
+Employee → Coordinator → Manager
+
+PRODUCTIVITY MODULE
+
+Employee Metrics:
+
+- Tasks Assigned
+- Tasks Completed
+- Pending Tasks
+- Overdue Tasks
+- Attendance Percentage
+- Daily Updates Submitted
+
+Coordinator Metrics:
+
+- Team Productivity
+- Delayed Tasks
+- Project Progress
+- Resource Utilization
+
+DOCUMENT MANAGEMENT
+
+Store:
+
+- Aadhaar
+- PAN
+- Resume
+- Offer Letter
+- Appointment Letter
+- Salary Slips
+- Custom Documents
+
+ANNOUNCEMENTS MODULE
+
+Support:
+
+- Company-wide announcements
+- Department announcements
+- Branch announcements
+
+PAYMENTS & BILLING
+
+Integrate Razorpay.
+
+Flow:
+
+- Create Order
+- Payment
+- Signature Verification
+- Activate Subscription
+- Store Payment Record
+
+SUPER ADMIN PANEL
+
+Features:
+
+- Dashboard
+- Companies
+- Plans
+- Payments
+- Revenue Reports
+- Subscription Reports
+- Company Status Control
+
+COMPANY ADMIN PANEL
+
+Features:
+
+- Dashboard
+- Employees
+- Attendance
+- Leave
+- Payroll
+- PF
+- ESIC
+- Projects
+- Tasks
+- Daily Updates
+- Productivity Reports
+- Billing
+- Settings
+
+EMPLOYEE PORTAL
+
+Features:
+
+- Profile
+- Attendance
+- Leave
+- Tasks
+- Daily Updates
+- Payslips
+- Documents
+- Announcements
+
+API REQUIREMENTS
+
+Generate complete REST APIs for every module.
+
+Follow:
+
+- Consistent API responses
+- Validation
+- Resource transformers
+- Pagination
+- Search
+- Filtering
+- Sorting
+
+DATABASE REQUIREMENTS
+
+Design complete normalized database schema.
+
+Create:
+
+- ER Diagram structure
+- Migration plan
+- Foreign keys
+- Indexes
+
+REPORTS
+
+Provide:
+
+- Employee Reports
+- Attendance Reports
+- Leave Reports
+- Payroll Reports
+- PF Reports
+- ESIC Reports
+- PT Reports
+- Productivity Reports
+- Subscription Reports
+
+NOTIFICATIONS
+
+Support:
+
+- Database Notifications
+- Email Notifications
+- Push Notification Ready APIs
+
+UI REQUIREMENTS
+
+Design a modern SaaS dashboard.
+
+Use:
+
+- Clean sidebar
+- Analytics cards
+- Responsive tables
+- Filters
+- Search
+- Role-based menus
+
+DEVELOPMENT EXPECTATION
+
+Generate:
+
+1. Complete system architecture
+2. Database schema
+3. Laravel migrations
+4. Laravel models
+5. Laravel API routes
+6. Controllers
+7. Services
+8. Middleware
+9. Policies
+10. Next.js page structure
+11. Component structure
+12. API documentation
+13. Permission matrix
+14. Subscription middleware
+15. Geofencing logic
+16. Payroll calculation engine
+17. PF/ESIC calculation engine
+18. Task management engine
+19. Daily reporting workflow
+20. Deployment guide
+
+The solution must be production-ready, scalable, secure, SaaS-focused, and ready for future AI integration.
+
+make sure after login need to checkin first... ok?
